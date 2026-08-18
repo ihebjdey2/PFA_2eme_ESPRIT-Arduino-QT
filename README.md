@@ -1,130 +1,554 @@
-# SmartShop — Application de gestion commerciale
+<div align="center">
 
-Application desktop développée dans le cadre du projet de fin d'études à l'ESPRIT. SmartShop centralise la gestion d'une boutique et de ses opérations quotidiennes dans une interface graphique Qt moderne, connectée à une base de données relationnelle.
+# SmartShop
 
-## Présentation
+### Desktop Business Management System · C++ · Qt · Oracle · Arduino
 
-Le projet fournit une solution de gestion destinée à simplifier le suivi des données commerciales et administratives : produits/boutiques, transactions, locataires, employés, réclamations et événements. L'application propose également des tableaux de recherche et de tri, des statistiques et l'export des données afin de faciliter le pilotage et la production de rapports.
+A desktop application for managing shops, transactions, tenants, employees, complaints and events through a Qt-based interface.
 
-## Fonctionnalités principales
+**End-of-Year Project — ESPRIT**
 
-- Authentification et interface principale avec navigation par modules.
-- Gestion CRUD des boutiques, transactions, locataires et employés.
-- Suivi des réclamations et des événements avec calendrier et historique.
-- Recherche, filtrage, tri et validation des données dans les tableaux.
-- Tableaux de bord et visualisations statistiques, notamment graphiques et analyses récapitulatives.
-- Génération de rapports PDF et export Excel/CSV.
-- Communication série avec une carte Arduino.
-- Intégration de notifications SMS et de fonctionnalités de communication par e-mail/API.
-- Gestion de documents et extraction de données à partir de fichiers lorsque le module concerné est utilisé.
+</div>
 
-## Technologies
+---
 
-- C++17
-- Qt 6 (Widgets, SQL, Network, SerialPort, Charts, PrintSupport, Multimedia et Core5Compat)
-- qmake
-- Oracle Database XE via le pilote ODBC `QODBC`
-- Arduino via communication série
-- MinGW/LLVM-MinGW sous Windows
+## Overview
 
-## Organisation du code
+**SmartShop** is a desktop business management application developed with **C++ and Qt**.
 
-| Élément | Rôle |
-| --- | --- |
-| `mainwindow.*` | Fenêtre principale, navigation et orchestration des modules |
-| `login.*` | Écran d'authentification |
-| `connection.*` | Connexion à la base de données |
-| `boutique.*` | Gestion des boutiques |
-| `transaction.*` | Gestion des transactions et statistiques associées |
-| `locataires.*` | Gestion des locataires |
-| `employer.*` | Gestion des employés |
-| `reclamation.*` | Gestion des réclamations |
-| `evenement.*` | Gestion des événements et du calendrier |
-| `arduino.*` | Communication avec Arduino |
-| `smsmanager.*`, `advancedsmsmanager.*` | Gestion des SMS |
-| `email.*`, `apihandler.*` | Services de communication et appels API |
-| `*.ui` | Interfaces graphiques Qt Designer |
-| `src.qrc`, `src/` | Ressources graphiques et icônes |
+The application centralizes several administrative and commercial operations within one interface, including shop management, transactions, employees, tenants, complaints and events.
 
-## Pré-requis
+The project also integrates external services and hardware features such as:
 
-1. Windows 10 ou version ultérieure.
-2. Qt 6 avec Qt Creator et un kit MinGW compatible.
-3. Oracle Database XE installé et démarré.
-4. Pilote Oracle ODBC configuré dans Windows.
-5. Carte Arduino et pilote série, uniquement pour les fonctionnalités matérielles.
-6. Les services externes utilisés par les modules SMS/e-mail/API, avec leurs paramètres configurés localement.
+- Arduino serial communication;
+- SMS functionality;
+- email and API communication;
+- statistics and charts;
+- PDF generation;
+- data export.
 
-## Installation et compilation
+---
 
-```bash
-git clone https://github.com/ihebjdey2/PFA_2eme_ESPRIT-Arduino-QT.git
-cd PFA_2eme_ESPRIT-Arduino-QT
+## Main Features
+
+### Shop Management
+
+Manage shop-related information through CRUD operations:
+
+- create shops;
+- view existing records;
+- update information;
+- delete records;
+- search and filter data.
+
+---
+
+### Transaction Management
+
+The transaction module provides tools for:
+
+- recording transactions;
+- updating transaction information;
+- removing transactions;
+- searching records;
+- displaying transaction-related statistics.
+
+---
+
+### Tenant Management
+
+SmartShop includes a dedicated module for managing tenant information.
+
+Users can:
+
+- add tenants;
+- update records;
+- delete tenants;
+- search and sort stored information.
+
+---
+
+### Employee Management
+
+The employee module provides:
+
+- employee creation;
+- employee information updates;
+- record deletion;
+- search and filtering;
+- administrative management.
+
+---
+
+### Complaints
+
+The application includes complaint management for tracking and organizing submitted issues.
+
+The module supports:
+
+- complaint creation;
+- history tracking;
+- updates;
+- filtering and search.
+
+---
+
+### Events
+
+SmartShop includes event-management functionality with calendar-related features.
+
+Events can be managed from the desktop interface alongside the other business modules.
+
+---
+
+## Statistics
+
+The application uses **Qt Charts** to provide visual representations of business data.
+
+Statistics can be used to summarize information from the different management modules.
+
+```text
+Database
+   │
+   ▼
+Application Data
+   │
+   ▼
+Aggregation
+   │
+   ▼
+Qt Charts
+   │
+   ▼
+Statistics Dashboard
 ```
 
-Ouvrir ensuite `sans_titre.pro` dans Qt Creator, sélectionner un kit Qt 6 compatible, puis :
+---
 
-1. Configurer le kit et le profil de compilation.
-2. Vérifier la présence des modules Qt utilisés par le fichier `.pro`.
-3. Configurer la connexion Oracle et les services externes dans l'environnement local.
-4. Compiler puis lancer l'application.
+## Reports & Export
 
-Une compilation en ligne de commande peut être réalisée avec qmake et make selon l'environnement Qt installé :
+SmartShop includes reporting and export functionality.
+
+Depending on the module, data can be exported or presented through:
+
+- PDF reports;
+- CSV files;
+- spreadsheet-compatible exports;
+- printable documents.
+
+Qt PrintSupport is used for document and printing-related functionality.
+
+---
+
+## Arduino Integration
+
+The project communicates with an **Arduino board through a serial connection**.
+
+```text
+SmartShop Desktop App
+        │
+        │ Serial Communication
+        ▼
+     Arduino
+        │
+        ▼
+ Hardware Interaction
+```
+
+The application uses Qt's:
+
+```text
+Qt SerialPort
+```
+
+module to communicate with the connected board.
+
+Serial configuration must match the Arduino firmware, including:
+
+- COM port;
+- baud rate;
+- communication protocol.
+
+---
+
+## External Communication
+
+The repository contains modules related to:
+
+### SMS
+
+```text
+smsmanager.*
+advancedsmsmanager.*
+```
+
+These components handle SMS-related functionality.
+
+### Email
+
+```text
+email.*
+```
+
+Used for email-related communication.
+
+### API Communication
+
+```text
+apihandler.*
+```
+
+Used for external network/API requests.
+
+---
+
+## Architecture
+
+The application follows a desktop modular architecture.
+
+```text
+                   ┌──────────────────┐
+                   │      Login       │
+                   └────────┬─────────┘
+                            │
+                            ▼
+                   ┌──────────────────┐
+                   │   Main Window    │
+                   │       Qt         │
+                   └────────┬─────────┘
+                            │
+         ┌──────────────────┼────────────────────┐
+         │                  │                    │
+         ▼                  ▼                    ▼
+   Business Modules     Communication        Hardware
+         │                  │                    │
+         │                  ├── SMS              └── Arduino
+         │                  ├── Email
+         │                  └── API
+         │
+         ├── Shops
+         ├── Transactions
+         ├── Tenants
+         ├── Employees
+         ├── Complaints
+         └── Events
+                │
+                ▼
+          Qt SQL / QODBC
+                │
+                ▼
+          Oracle Database
+```
+
+---
+
+## Tech Stack
+
+### Application
+
+<p>
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg" width="44" height="44" alt="C++" />
+  &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/qt/qt-original.svg" width="44" height="44" alt="Qt" />
+  &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/oracle/oracle-original.svg" width="44" height="44" alt="Oracle" />
+  &nbsp;&nbsp;
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/arduino/arduino-original.svg" width="44" height="44" alt="Arduino" />
+</p>
+
+- C++17
+- Qt 6
+- Qt Widgets
+- Qt SQL
+- Qt Network
+- Qt SerialPort
+- Qt Charts
+- Qt PrintSupport
+- Qt Multimedia
+- Qt Core5Compat
+- qmake
+
+### Database
+
+- Oracle Database XE
+- QODBC
+
+### Hardware
+
+- Arduino
+- Serial communication
+
+---
+
+## Project Structure
+
+```text
+.
+├── main.cpp
+├── mainwindow.cpp
+├── mainwindow.h
+├── mainwindow.ui
+│
+├── login.cpp
+├── login.h
+├── login.ui
+│
+├── connection.cpp
+├── connection.h
+│
+├── boutique.cpp
+├── boutique.h
+│
+├── transaction.cpp
+├── transaction.h
+│
+├── locataires.cpp
+├── locataires.h
+│
+├── employer.cpp
+├── employer.h
+│
+├── reclamation.cpp
+├── reclamation.h
+│
+├── evenement.cpp
+├── evenement.h
+│
+├── arduino.cpp
+├── arduino.h
+│
+├── smsmanager.cpp
+├── smsmanager.h
+│
+├── advancedsmsmanager.cpp
+├── advancedsmsmanager.h
+│
+├── email.cpp
+├── email.h
+│
+├── apihandler.cpp
+├── apihandler.h
+│
+├── src/
+├── src.qrc
+│
+├── SmartShop.sql
+├── sans_titre.pro
+└── README.md
+```
+
+---
+
+## Main Components
+
+| Component | Purpose |
+|---|---|
+| `mainwindow.*` | Main interface and module navigation |
+| `login.*` | Authentication interface |
+| `connection.*` | Database connection |
+| `boutique.*` | Shop management |
+| `transaction.*` | Transactions and statistics |
+| `locataires.*` | Tenant management |
+| `employer.*` | Employee management |
+| `reclamation.*` | Complaint management |
+| `evenement.*` | Event management |
+| `arduino.*` | Arduino communication |
+| `smsmanager.*` | SMS functionality |
+| `email.*` | Email functionality |
+| `apihandler.*` | External API communication |
+
+---
+
+## Database Configuration
+
+SmartShop connects to Oracle using Qt's:
+
+```cpp
+QSqlDatabase::addDatabase("QODBC");
+```
+
+The database configuration is loaded from:
+
+```text
+config.ini
+```
+
+The default Oracle connection targets:
+
+```text
+localhost:1521/XE
+```
+
+Create a local `config.ini` with your own credentials.
+
+Example:
+
+```ini
+[Database]
+name=Driver={Oracle in XE};Dbq=//localhost:1521/XE;
+username=your_username
+password=your_password
+```
+
+Do not commit real database credentials.
+
+---
+
+## Requirements
+
+Before running the project, install:
+
+- Windows 10 or later;
+- Qt 6;
+- Qt Creator;
+- a compatible MinGW kit;
+- Oracle Database XE;
+- Oracle ODBC driver.
+
+Optional features require:
+
+- Arduino board and serial driver;
+- SMS service configuration;
+- email configuration;
+- external API credentials.
+
+---
+
+## Getting Started
+
+### 1. Clone the repository
+
+After renaming:
+
+```bash
+git clone https://github.com/ihebjdey2/smartshop-desktop.git
+cd smartshop-desktop
+```
+
+---
+
+### 2. Open the Qt project
+
+Open:
+
+```text
+sans_titre.pro
+```
+
+using **Qt Creator**.
+
+---
+
+### 3. Configure Qt
+
+Select a Qt 6 kit containing the required modules.
+
+The project uses:
+
+```text
+Widgets
+SQL
+Network
+Multimedia
+PrintSupport
+Charts
+SerialPort
+Core5Compat
+```
+
+---
+
+### 4. Configure Oracle
+
+Install and start Oracle Database XE.
+
+Configure the Oracle ODBC driver and create your local:
+
+```text
+config.ini
+```
+
+with the database connection information.
+
+The application already reads the database name, username and password from this configuration file instead of requiring them directly in the source code.
+
+---
+
+### 5. Build
+
+From Qt Creator:
+
+```text
+Build → Build Project
+```
+
+Or using qmake:
 
 ```bash
 qmake sans_titre.pro
 make
 ```
 
-## Configuration de la base de données
+---
 
-La connexion actuelle est centralisée dans `connection.cpp` et utilise le driver Qt `QODBC`. Avant le premier lancement, il faut :
+### 6. Run
 
-- installer/configurer Oracle Database XE ;
-- créer le schéma et l'utilisateur attendus par l'application ;
-- vérifier le nom du service Oracle et la configuration du pilote ODBC ;
-- adapter les paramètres de connexion à l'environnement local ;
-- éviter de versionner des mots de passe ou des secrets réels.
+Launch the application from Qt Creator after successfully connecting to the database.
 
-Le dépôt contient des fichiers SQL de référence. Leur contenu doit être vérifié et adapté au schéma Oracle effectivement utilisé avant une initialisation de base de données en production.
+---
 
-## Intégration Arduino et services externes
+## Arduino Setup
 
-Les fonctionnalités Arduino utilisent le port série configuré sur la machine d'exécution. Le port COM, le débit et le protocole doivent correspondre au firmware installé sur la carte.
+To use the hardware features:
 
-Les paramètres SMS, e-mail et API doivent rester locaux. Il est recommandé d'utiliser des variables d'environnement ou un fichier de configuration ignoré par Git plutôt que d'inscrire des identifiants directement dans le code source.
+1. Connect the Arduino board.
+2. Install the appropriate serial driver.
+3. Check the assigned COM port.
+4. Make sure the Arduino firmware uses the protocol expected by the Qt application.
+5. Start SmartShop and establish the serial connection.
 
-## Structure du dépôt
+---
 
-```text
-.
-├── *.cpp / *.h       Sources C++
-├── *.ui              Interfaces Qt Designer
-├── src/              Icônes et ressources graphiques
-├── src.qrc           Registre des ressources Qt
-├── sans_titre.pro    Configuration qmake
-├── SmartShop.sql     Scripts SQL de référence
-└── README.md         Documentation du projet
-```
+## Engineering Concepts
 
-Les répertoires de compilation, les fichiers générés par Qt Creator et les exports locaux sont exclus du contrôle de version par `.gitignore`.
+This project covers:
 
-## État du projet
+- C++ desktop development;
+- Qt application development;
+- object-oriented programming;
+- relational database integration;
+- SQL and ODBC;
+- CRUD operations;
+- desktop UI design;
+- hardware/software communication;
+- serial communication;
+- API integration;
+- data visualization;
+- report generation;
+- event-driven programming.
 
-Le projet constitue une base fonctionnelle de gestion commerciale et peut être enrichi par une configuration externalisée des secrets, une séparation plus stricte des couches métier et accès aux données, ainsi que l'ajout de tests automatisés.
+---
 
-## Contribution
+## Academic Context
 
-1. Créer une branche dédiée : `git checkout -b feature/ma-fonctionnalite`.
-2. Décrire clairement les changements effectués.
-3. Tester la compilation et les fonctionnalités concernées.
-4. Ouvrir une pull request avec un résumé et les étapes de validation.
+SmartShop was developed as an **End-of-Year Project at ESPRIT**.
 
-## Licence
+The project combines desktop software development, database management and embedded-system integration through Qt, C++, Oracle and Arduino.
 
-Aucune licence open source n'est actuellement déclarée. Le code reste soumis aux droits de ses auteurs tant qu'une licence n'a pas été ajoutée explicitement.
+---
 
-## Auteur
+## Project Status
 
-Projet de fin d'études — ESPRIT
-Dépôt GitHub : [ihebjdey2/PFA_2eme_ESPRIT-Arduino-QT](https://github.com/ihebjdey2/PFA_2eme_ESPRIT-Arduino-QT)
+SmartShop is an academic desktop application demonstrating the integration of business-management software with relational databases, external communication services and Arduino hardware.
+
+---
+
+## Author
+
+**Iheb Jdey**
+
+Software Engineer · Full-Stack · Mobile · Applied AI
+
+[Portfolio](https://ihebjdey.tn) ·
+[LinkedIn](https://www.linkedin.com/in/jdey-iheb) ·
+[GitHub](https://github.com/ihebjdey2)
